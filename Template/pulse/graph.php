@@ -39,7 +39,7 @@ if (count($months) > 1 && $months[1]['column'] - $months[0]['column'] < 3) {
         <div class="pulse-scroll">
             <div class="pulse-months" aria-hidden="true">
                 <?php foreach ($months as $label): ?>
-                <span style="grid-column: <?= (int) $label['column'] ?>"><?= $this->text->e(t((new \DateTimeImmutable($label['month'].'-01'))->format('M'))) ?></span>
+                <span style="--pulse-col: <?= (int) $label['column'] ?>"><?= $this->text->e(t((new \DateTimeImmutable($label['month'].'-01'))->format('M'))) ?></span>
                 <?php endforeach ?>
             </div>
             <div class="pulse-grid" role="group" aria-label="<?= t('Activity per day for %s. Use the arrow keys to move between days.', $graph['name'] ?? '#'.$userId) ?>">
@@ -70,7 +70,7 @@ if (count($months) > 1 && $months[1]['column'] - $months[0]['column'] < 3) {
         <p class="pulse-total"><?= $this->text->e(PulseService::totalLine($graph)) ?></p>
         <?php foreach (['person', 'type', 'project'] as $mode): ?>
         <div class="pulse-legend" data-pulse-legend="<?= $mode ?>"<?= $mode === 'person' ? '' : ' hidden' ?>>
-            <?php foreach ($legend[$mode] as $item): ?><span class="pulse-legend-item"><span class="pulse-swatch" style="background: <?= $this->text->e($item['color']) ?>"></span><?= $this->text->e($item['label']) ?></span><?php endforeach ?>
+            <?php foreach ($legend[$mode] as $item): ?><span class="pulse-legend-item"><span class="pulse-swatch" style="--pulse-swatch: <?= $this->text->e($item['color']) ?>"></span><?= $this->text->e($item['label']) ?></span><?php endforeach ?>
         </div>
         <?php endforeach ?>
     </div>

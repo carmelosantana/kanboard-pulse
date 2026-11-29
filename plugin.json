@@ -10,6 +10,7 @@
     "requires": [],
     "recommends": [
         { "plugin": "Agents", "min_version": "0.4.1", "reason": "shows your agents' graphs next to yours" },
+        { "plugin": "Harbor", "min_version": "2.3.0", "reason": "themes the heatmap and legend with chart colours" },
         { "plugin": "TimeReport", "min_version": "1.7.1", "reason": "counts manually entered time as time logged" }
     ]
 }

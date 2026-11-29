@@ -16,8 +16,15 @@ class Plugin extends Base
         $this->hook->on('template:dashboard:sidebar', ['template' => 'Pulse:dashboard/sidebar']);
         $this->hook->on('template:header:dropdown', ['template' => 'Pulse:header/dropdown']);
         $this->hook->on('template:project:dropdown', ['template' => 'Pulse:project/dropdown']);
-        $this->hook->on('template:layout:css', ['template' => 'plugins/Pulse/Assets/css/pulse.css']);
-        $this->hook->on('template:layout:js', ['template' => 'plugins/Pulse/Assets/js/pulse.js']);
+    }
+
+    public function onStartup(): void
+    {
+        if (strcasecmp($this->router->getPlugin(), 'Pulse') === 0
+            && strcasecmp($this->router->getController(), 'PulseController') === 0) {
+            $this->hook->on('template:layout:css', ['template' => 'plugins/Pulse/Assets/css/pulse.css']);
+            $this->hook->on('template:layout:js', ['template' => 'plugins/Pulse/Assets/js/pulse.js']);
+        }
     }
 
     public function getPluginName(): string        { return 'Pulse'; }

@@ -2,23 +2,23 @@
    carries the hue, shaded by opacity per data-level (4 steps + empty), so a light day reads as a tint of
    the empty cell on light and dark themes alike, and the cell's own focus outline stays at full strength.
    Hue: --pulse-c (the person) in CSS; pulse.js swaps in the type/project hue through --pulse-h.
-   Tokens fall back from ShadcnTheme (--border, --popover…) to core Kanboard (--table-border-color…) to literals. */
+   Harbor tokens fall back to core Kanboard theme colours and literals. */
 .pulse-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 16px; }
 .pulse-filters select { max-width: 100%; }
 
 .pulse-graphs { display: grid; gap: 24px; min-width: 0; }
 .pulse-graph {
-  --pulse-empty: var(--border, var(--table-border-color, var(--color-border, #e5e5e5)));
+  --pulse-empty: var(--border, var(--table-border-color, #e5e5e5));
   min-width: 0; max-width: 100%;
 }
 .pulse-graph-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-bottom: 6px; }
 .pulse-name { margin: 0; font-size: 1em; }
 
-.pulse-modes { display: inline-flex; border: 1px solid var(--pulse-empty); border-radius: 6px; overflow: hidden; }
+.pulse-modes { display: inline-flex; border: 1px solid var(--pulse-empty, transparent); border-radius: 6px; overflow: hidden; }
 .pulse-mode { font: inherit; font-size: 12px; line-height: 1; padding: 5px 10px; border: 0; background: transparent; color: inherit; cursor: pointer; }
-.pulse-mode + .pulse-mode { border-left: 1px solid var(--pulse-empty); }
+.pulse-mode + .pulse-mode { border-left: 1px solid var(--pulse-empty, transparent); }
 .pulse-mode:hover { background: var(--accent, var(--color-lighter, #f5f5f5)); }
-.pulse-mode.active { background: var(--accent, var(--color-lighter, #f5f5f5)); color: var(--accent-foreground, inherit); font-weight: 600; box-shadow: inset 0 -3px 0 var(--pulse-c); }
+.pulse-mode.active { background: var(--accent, var(--color-lighter, #f5f5f5)); color: var(--accent-foreground, inherit); font-weight: 600; box-shadow: inset 0 -3px 0 var(--pulse-c, currentColor); }
 .pulse-mode:focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: -2px; }
 
 .pulse-empty { margin: 0 0 6px; color: var(--muted-foreground, var(--color-light, #777)); font-size: 13px; }
@@ -30,13 +30,13 @@
 .pulse-weekdays, .pulse-months { font-size: 9px; line-height: 11px; color: var(--muted-foreground, var(--color-light, #777)); }
 .pulse-weekdays { flex: none; display: grid; grid-template-rows: repeat(7, 11px); gap: 2px; margin-top: 15px; }
 .pulse-months { display: grid; grid-template-columns: repeat(var(--pulse-weeks, 53), 11px); column-gap: 2px; height: 11px; margin-bottom: 4px; width: max-content; }
-.pulse-months span { grid-row: 1; white-space: nowrap; }
+.pulse-months span { grid-row: 1; grid-column: var(--pulse-col, auto); white-space: nowrap; }
 
 .pulse-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 11px); grid-auto-columns: 11px; gap: 2px; width: max-content; }
-.pulse-cell { position: relative; display: block; width: 11px; height: 11px; border-radius: 2px; background-color: var(--pulse-empty); }
+.pulse-cell { position: relative; display: block; width: 11px; height: 11px; border-radius: 2px; background-color: var(--pulse-empty, transparent); }
 .pulse-cell::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: 0;
-  background-color: var(--pulse-h, var(--pulse-c)); transition: background-color .15s ease;
+  background-color: var(--pulse-h, var(--pulse-c, transparent)); transition: background-color .15s ease;
 }
 .pulse-cell[data-level="1"]::before { opacity: .3; }
 .pulse-cell[data-level="2"]::before { opacity: .5; }
@@ -49,7 +49,7 @@
 .pulse-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .pulse-legend[hidden] { display: none; }
 .pulse-legend-item { display: inline-flex; align-items: center; gap: 4px; }
-.pulse-swatch { flex: none; width: 10px; height: 10px; border-radius: 2px; }
+.pulse-swatch { flex: none; width: 10px; height: 10px; border-radius: 2px; background-color: var(--pulse-swatch, transparent); }
 
 .pulse-tip {
   position: absolute; z-index: 1000; pointer-events: none; max-width: 280px;

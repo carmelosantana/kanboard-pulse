@@ -7,17 +7,26 @@ namespace Kanboard\Plugin\Pulse\Model;
  */
 class Palette
 {
-    public const SERIES = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#6250d6', '#e34948'];
-    public const OTHER = '#898781';
-    public const TYPES = [
-        'move' => '#2a78d6',
-        'task' => '#008300',
-        'comment' => '#eb6834',
-        'subtask' => '#1baf7a',
-        'file' => '#eda100',
-        'time' => '#6250d6',
+    public const SERIES = [
+        'var(--chart-1, #2a78d6)',
+        'var(--chart-2, #eb6834)',
+        'var(--chart-3, #1baf7a)',
+        'var(--chart-4, #eda100)',
+        'var(--chart-5, #e87ba4)',
+        'var(--chart-6, #008300)',
+        'var(--chart-7, #6250d6)',
+        'var(--chart-8, #0095b3)',
     ];
-    public const UNKNOWN_TYPE = '#e87ba4';
+    public const OTHER = 'var(--muted-foreground, #898781)';
+    public const TYPES = [
+        'move' => self::SERIES[0],
+        'task' => self::SERIES[5],
+        'comment' => self::SERIES[1],
+        'subtask' => self::SERIES[2],
+        'file' => self::SERIES[3],
+        'time' => self::SERIES[6],
+    ];
+    public const UNKNOWN_TYPE = self::SERIES[4];
 
     public static function typeColour(string $type): string
     {

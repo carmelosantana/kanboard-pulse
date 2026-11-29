@@ -6,6 +6,7 @@ use Kanboard\Core\Security\Role;
 use Kanboard\Model\ProjectModel;
 use Kanboard\Model\ProjectUserRoleModel;
 use Kanboard\Model\UserModel;
+use Kanboard\Plugin\Pulse\Model\Palette;
 use Kanboard\Plugin\Pulse\Model\PulseService;
 use Kanboard\Plugin\Pulse\Plugin;
 
@@ -62,7 +63,7 @@ class TemplatesTest extends Base
         $this->assertStringContainsString('&lt;script&gt;alert(1)&lt;/script&gt;', $html);
         $this->assertStringNotContainsString('<script>', $html);
         $this->assertStringContainsString('data-project-color="'.$data['project_colors'][$this->pid].'"', $html);
-        $this->assertStringContainsString('data-type-color="#2a78d6"', $html);
+        $this->assertStringContainsString('data-type-color="'.Palette::SERIES[0].'"', $html);
         $this->assertStringContainsString('--pulse-c: '.$data['user_colors'][$this->alice], $html);
     }
 
@@ -119,16 +120,22 @@ class TemplatesTest extends Base
             ],
             'projects' => [7 => 2.0, 3 => 6.0, 9 => 1.0, 11 => 0.5],
         ];
-        $colours = [3 => '#2a78d6', 7 => '#eb6834', 9 => '#898781', 11 => '#898781'];
+        $colours = [3 => Palette::SERIES[0], 7 => Palette::SERIES[1], 9 => Palette::OTHER, 11 => Palette::OTHER];
 
         $legend = PulseService::legend($graph, $colours, [3 => 'Website', 7 => 'Ops']);
 
         $this->assertSame(
-            [['Moves', '#2a78d6'], ['Comments', '#eb6834'], ['Time logged', '#6250d6'], ['commit', '#e87ba4'], ['zap', '#e87ba4']],
+            [
+                ['Moves', Palette::SERIES[0]],
+                ['Comments', Palette::SERIES[1]],
+                ['Time logged', Palette::SERIES[6]],
+                ['commit', Palette::SERIES[4]],
+                ['zap', Palette::SERIES[4]],
+            ],
             array_map(fn ($i) => [$i['label'], $i['color']], $legend['type'])
         );
         $this->assertSame(
-            [['Website', '#2a78d6'], ['Ops', '#eb6834'], ['Other', '#898781']],
+            [['Website', Palette::SERIES[0]], ['Ops', Palette::SERIES[1]], ['Other', Palette::OTHER]],
             array_map(fn ($i) => [$i['label'], $i['color']], $legend['project'])
         );
     }
@@ -153,9 +160,12 @@ class TemplatesTest extends Base
             'project_names' => $data['projects'],
         ]);
 
-        $this->assertMatchesRegularExpression('/data-pulse-legend="person">[^<]*<span class="pulse-legend-item"><span class="pulse-swatch" style="background: '.preg_quote($data['user_colors'][$this->alice], '/').'"><\/span>alice<\/span>/', $html);
-        $this->assertMatchesRegularExpression('/data-pulse-legend="type" hidden>\s*<span class="pulse-legend-item"><span class="pulse-swatch" style="background: #eb6834"><\/span>Comments<\/span>/', $html);
-        $this->assertMatchesRegularExpression('/data-pulse-legend="project" hidden>\s*<span class="pulse-legend-item"><span class="pulse-swatch" style="background: [^"]+"><\/span>&lt;script&gt;alert\(1\)&lt;\/script&gt;<\/span>/', $html);
+        $personColour = preg_quote($data['user_colors'][$this->alice], '/');
+        $commentColour = preg_quote(Palette::SERIES[1], '/');
+        $projectColour = preg_quote($data['project_colors'][$this->pid], '/');
+        $this->assertMatchesRegularExpression('/data-pulse-legend="person">[^<]*<span class="pulse-legend-item"><span class="pulse-swatch" style="--pulse-swatch: '.$personColour.'"><\/span>alice<\/span>/', $html);
+        $this->assertMatchesRegularExpression('/data-pulse-legend="type" hidden>\s*<span class="pulse-legend-item"><span class="pulse-swatch" style="--pulse-swatch: '.$commentColour.'"><\/span>Comments<\/span>/', $html);
+        $this->assertMatchesRegularExpression('/data-pulse-legend="project" hidden>\s*<span class="pulse-legend-item"><span class="pulse-swatch" style="--pulse-swatch: '.$projectColour.'"><\/span>&lt;script&gt;alert\(1\)&lt;\/script&gt;<\/span>/', $html);
         $this->assertStringContainsString('<p class="pulse-total">2 events in the last 12 months</p>', $html);
 
         // One tab stop per grid, on today (the last cell); arrows move it from there.

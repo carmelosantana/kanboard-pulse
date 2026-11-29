@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+- Heatmaps and legends follow Harbor’s chart palette when available, with colour fallbacks for standalone use.
+- Load Pulse’s stylesheet and script only on heatmap pages.
+
 ## 1.0.0 — 2026-11-18
 
 - First release: a GitHub-style 12-month activity heatmap per person, built on the fly from core's
