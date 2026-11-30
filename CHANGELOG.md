@@ -1,8 +1,9 @@
 # Changelog
 
-## [Unreleased]
+## 1.1.0 — 2026-11-30
 
 - Heatmaps and legends follow Harbor’s chart palette when available, with colour fallbacks for standalone use.
+- Recommends Harbor 2.4.0 for chart colours 6–8.
 - Load Pulse’s stylesheet and script only on heatmap pages.
 
 ## 1.0.0 — 2026-11-18
