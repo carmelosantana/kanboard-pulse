@@ -16,6 +16,14 @@ class Plugin extends Base
         $this->hook->on('template:dashboard:sidebar', ['template' => 'Pulse:dashboard/sidebar']);
         $this->hook->on('template:header:dropdown', ['template' => 'Pulse:header/dropdown']);
         $this->hook->on('template:project:dropdown', ['template' => 'Pulse:project/dropdown']);
+        // Harbor's launcher and command palette list the heatmap from this entry.
+        $this->hook->on('kit:apps', static fn (): array => [[
+            'id' => 'pulse.activity',
+            'label' => t('Activity'),
+            'icon' => 'heartbeat',
+            'route' => ['PulseController', 'index', 'plugin' => 'Pulse'],
+            'keywords' => ['pulse', 'heatmap', 'contributions', 'streak', 'history'],
+        ]]);
     }
 
     public function onStartup(): void
@@ -30,7 +38,7 @@ class Plugin extends Base
     public function getPluginName(): string        { return 'Pulse'; }
     public function getPluginDescription(): string { return t('A GitHub-style activity heatmap for you, your agents and your projects.'); }
     public function getPluginAuthor(): string      { return 'Carmelo Santana'; }
-    public function getPluginVersion(): string     { return '1.1.0'; }
+    public function getPluginVersion(): string     { return '1.2.0'; }
     public function getPluginHomepage(): string    { return 'https://github.com/carmelosantana/kanboard-pulse'; }
     public function getCompatibleVersion(): string { return '>=1.2.47'; }
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0 — 2026-12-11
+
+- List Pulse in Harbor's app launcher, with a heartbeat icon.
+
 ## 1.1.0 — 2026-11-30
 
 - Heatmaps and legends follow Harbor’s chart palette when available, with colour fallbacks for standalone use.
