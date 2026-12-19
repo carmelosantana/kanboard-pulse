@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.3.0 — Unreleased
+## 1.3.0 — 2026-12-19
 
 - Add the `pulse_activity` MCP tool: agents can read one person's activity, or everyone's in a project they manage, between two dates. It needs McpServer 0.7.0.
 
