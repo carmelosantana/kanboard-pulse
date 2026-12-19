@@ -1,7 +1,7 @@
 {
     "name": "Pulse",
     "description": "A GitHub-style activity heatmap for you, your agents and your projects.",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "author": "Carmelo Santana",
     "homepage": "https://github.com/carmelosantana/kanboard-pulse",
     "license": "MIT",
@@ -9,8 +9,9 @@
     "php_version": ">=8.4",
     "requires": [],
     "recommends": [
-        { "plugin": "Agents", "min_version": "0.4.1", "reason": "shows your agents' graphs next to yours" },
+        { "plugin": "Agents", "min_version": "0.4.1", "reason": "shows your agents' graphs next to yours and lets activity reports leave agents out" },
         { "plugin": "Harbor", "min_version": "2.4.0", "reason": "themes the heatmap and legend with chart colours" },
+        { "plugin": "McpServer", "min_version": "0.7.0", "reason": "lets agents read activity data" },
         { "plugin": "TimeReport", "min_version": "1.7.1", "reason": "counts manually entered time as time logged" }
     ]
 }
