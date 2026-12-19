@@ -35,10 +35,21 @@ class Plugin extends Base
         }
     }
 
+    /** Called by McpServer when it is installed; see mcp-tools.json. */
+    public function getMcpHandlers(): array
+    {
+        $activity = new Model\McpActivity($this->container);
+
+        return [
+            'personActivity' => $activity->personActivity(...),
+            'projectActivity' => $activity->projectActivity(...),
+        ];
+    }
+
     public function getPluginName(): string        { return 'Pulse'; }
     public function getPluginDescription(): string { return t('A GitHub-style activity heatmap for you, your agents and your projects.'); }
     public function getPluginAuthor(): string      { return 'Carmelo Santana'; }
-    public function getPluginVersion(): string     { return '1.2.0'; }
+    public function getPluginVersion(): string     { return '1.3.0'; }
     public function getPluginHomepage(): string    { return 'https://github.com/carmelosantana/kanboard-pulse'; }
     public function getCompatibleVersion(): string { return '>=1.2.47'; }
 }

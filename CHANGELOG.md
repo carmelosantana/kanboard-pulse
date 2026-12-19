@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0 — Unreleased
+
+- Add the `pulse_activity` MCP tool: agents can read one person's activity, or everyone's in a project they manage, between two dates. It needs McpServer 0.7.0.
+
 ## 1.2.0 — 2026-12-11
 
 - List Pulse in Harbor's app launcher, with a heartbeat icon.

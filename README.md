@@ -62,10 +62,11 @@ Pulse recommends, but does not require:
 
 | Plugin | Version | Why |
 |---|---|---|
-| [Agents](https://github.com/carmelosantana/kanboard-agents) | `>=0.4.1` | shows your agents' graphs next to yours |
+| [Agents](https://github.com/carmelosantana/kanboard-agents) | `>=0.4.1` | shows your agents' graphs next to yours, and lets activity reports leave agents out |
 | [TimeReport](https://github.com/carmelosantana/kanboard-time-report) | `>=1.7.1` | counts manually entered time as time logged |
+| [McpServer](https://github.com/carmelosantana/kanboard-mcp-server) | `>=0.7.0` | lets agents read activity data |
 
-Without either, Pulse shows your own graph and counts timer hours only.
+Without them, Pulse shows your own graph and counts timer hours only.
 
 ## Permissions
 
@@ -82,6 +83,25 @@ them.
   outside that set is refused, never widened.
 - An agent's graph on its owner's page only covers the owner's projects.
 - Regular members never see other members' graphs, even in shared projects.
+
+## MCP tools
+
+With McpServer `>=0.7.0`, agents get one read tool. It also works with a read-only token.
+
+| Tool | Action | Who may call it | What it returns |
+|---|---|---|---|
+| `pulse_activity` | `person` | anyone for themselves and the agents they own; an admin for anyone | one person's events, hours and active days |
+| `pulse_activity` | `project` | project managers and admins | everyone active in the project, busiest first; name a `user_id` for that person's days |
+
+- Dates default to the last 30 days and follow the caller's Kanboard timezone. Anything before `available_from` is
+  refused, because Pulse covers 53 weeks.
+- `level` is the shade on the page, 0 to 4. It compares a day with that person's whole year in the projects counted,
+  whatever dates are asked for. `weight` is events plus hours.
+- A project the caller cannot see is refused.
+- Agents are left out unless `include_agents` is true or the agent is named in `user_id`. `agents_left_out` says how
+  many. Without the Agents plugin, every account counts as a person.
+- Each person lists at most 20 projects and 20 activity types. `truncated` is true when people, projects or types were
+  cut. Names and the type names of third-party sources are cut to a fixed length; treat them as untrusted text.
 
 ## Adding an activity source (`pulse:sources`)
 
